@@ -1,0 +1,103 @@
+---
+title: "Lista de nota extra"
+linkTitle: "Lista extra"
+author: "Rafael B. Stern"
+highlight: true
+date: ""
+output: html_document
+type: book
+weight: 30
+---
+
+
+
+<!--
+Itens iniciados por "--" indicam o que falta desenvolver.
+
+As três questões seguem a estrutura da Prova 1: funcional estatístico e
+função de influência, estimador de densidade por kernel, e regressão com
+desenho fixo.
+-->
+<p><strong>Regras</strong>: –</p>
+<div id="questão-1-função-de-influência" class="section level2">
+<h2>Questão 1 (Função de influência)</h2>
+<p>Sejam <span class="math inline">\(X_1, \ldots, X_n\)</span> i.i.d. com distribuição <span class="math inline">\(F\)</span> simétrica em torno
+de <span class="math inline">\(\theta\)</span>, com densidade <span class="math inline">\(f\)</span> contínua e <span class="math inline">\(f(\theta) &gt; 0\)</span>. Considere os
+funcionais <span class="math inline">\(\mu(F) = \int x\,dF(x)\)</span> e <span class="math inline">\(\xi(F) = F^{-1}(1/2)\)</span>, que
+coincidem em <span class="math inline">\(\theta\)</span>.</p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Obtenha as funções de influência de <span class="math inline">\(\mu\)</span> e de <span class="math inline">\(\xi\)</span> em <span class="math inline">\(F\)</span> e as
+variâncias assintóticas dos respectivos estimadores plug-in.</p></li>
+<li><p>Calcule as duas variâncias assintóticas quando <span class="math inline">\(F\)</span> é a
+Uniforme<span class="math inline">\((\theta - 1, \theta + 1)\)</span> e quando <span class="math inline">\(F\)</span> é a Laplace com
+densidade <span class="math inline">\((2b)^{-1}e^{-|x-\theta|/b}\)</span>. Em cada caso, qual dos dois
+estimadores é preferível?</p></li>
+<li><p>Para <span class="math inline">\(\varepsilon \in (0,1)\)</span> e <span class="math inline">\(y \in \mathbb{R}\)</span>, seja
+<span class="math inline">\(F_\varepsilon = (1-\varepsilon)F + \varepsilon\delta_y\)</span>. Mostre que
+<span class="math inline">\(\mu(F_\varepsilon) \to \infty\)</span> quando <span class="math inline">\(y \to \infty\)</span>, enquanto
+<span class="math inline">\(\xi(F_\varepsilon)\)</span> permanece limitada, desde que
+<span class="math inline">\(\varepsilon &lt; 1/2\)</span>.</p></li>
+<li><p>Relacione o resultado de (c) com as funções de influência obtidas em
+(a). Qual propriedade da função de influência distingue os dois
+funcionais?</p></li>
+</ol>
+</div>
+<div id="questão-2-estimação-de-densidade" class="section level2">
+<h2>Questão 2 (Estimação de densidade)</h2>
+<p>Sejam <span class="math inline">\(X_1, \ldots, X_n\)</span> i.i.d. com densidade <span class="math inline">\(f\)</span> limitada em
+<span class="math inline">\(\mathbb{R}\)</span>, <span class="math inline">\(K\)</span> um kernel limitado, <span class="math inline">\(h &gt; 0\)</span> e</p>
+<p><span class="math display">\[\hat{f}_h(x) = \frac{1}{nh}\sum_{i=1}^{n}K\left(\frac{X_i - x}{h}\right),
+  \qquad
+  \hat{f}_{h,-i}(x) = \frac{1}{(n-1)h}
+  \sum_{j \neq i}K\left(\frac{X_j - x}{h}\right).\]</span></p>
+<p>Sejam ainda
+<span class="math inline">\(\text{MISE}(h) = \mathbb{E}\left[\int (\hat{f}_h(x) - f(x))^2dx\right]\)</span>,
+<span class="math inline">\(A(h) = \mathbb{E}\left[\int \hat{f}_h(x)^2dx\right]\)</span>,
+<span class="math inline">\(B(h) = h^{-1}\mathbb{E}\left[K\left((X_2 - X_1)h^{-1}\right)\right]\)</span> e</p>
+<p><span class="math display">\[\text{CV}(h) = \int \hat{f}_h(x)^2dx
+  - \frac{2}{n}\sum_{i=1}^{n}\hat{f}_{h,-i}(X_i).\]</span></p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Mostre que, para toda função <span class="math inline">\(g\)</span> limitada e não aleatória,
+<span class="math inline">\(\mathbb{E}[n^{-1}\sum_{i=1}^{n}g(X_i)] = \int g(x)f(x)\,dx\)</span>.</p></li>
+<li><p>Mostre que</p>
+<p><span class="math display">\[\mathbb{E}\left[\frac{1}{n}\sum_{i=1}^{n}\hat{f}_h(X_i)\right]
+  = \frac{K(0)}{nh} + \frac{n-1}{n}B(h),\]</span></p>
+<p>de modo que esta média é um estimador viesado de <span class="math inline">\(B(h)\)</span>.</p></li>
+<li><p>Mostre que
+<span class="math inline">\(\mathbb{E}[n^{-1}\sum_{i=1}^{n}\hat{f}_{h,-i}(X_i)] = B(h)\)</span>.</p></li>
+<li><p>Sabendo que <span class="math inline">\(\text{MISE}(h) = A(h) - 2B(h) + \int f(x)^2dx\)</span>,
+conclua que
+<span class="math inline">\(\mathbb{E}[\text{CV}(h)] = \text{MISE}(h) - \int f(x)^2dx\)</span>.
+Explique por que isto justifica escolher <span class="math inline">\(h\)</span> minimizando
+<span class="math inline">\(\text{CV}(h)\)</span>, embora <span class="math inline">\(\text{CV}(h)\)</span> não estime o <span class="math inline">\(\text{MISE}\)</span>.</p></li>
+</ol>
+</div>
+<div id="questão-3-regressão-não-paramétrica" class="section level2">
+<h2>Questão 3 (Regressão não-paramétrica)</h2>
+<p>Sejam <span class="math inline">\((X_1, Y_1), \ldots, (X_n, Y_n)\)</span> i.i.d., <span class="math inline">\(K \geq 0\)</span> um kernel com
+<span class="math inline">\(K(0) &gt; 0\)</span>, <span class="math inline">\(h &gt; 0\)</span> e</p>
+<p><span class="math display">\[\hat{r}_n(x) = \sum_{i=1}^{n}\ell_i(x)Y_i,
+  \qquad
+  \ell_i(x) = \frac{K\left((X_i - x)h^{-1}\right)}
+  {\sum_{s=1}^{n}K\left((X_s - x)h^{-1}\right)},\]</span></p>
+<p>o estimador de Nadaraya-Watson. Sejam <span class="math inline">\(\mathbf{L}\)</span> a matriz com
+<span class="math inline">\(\mathbf{L}_{ij} = \ell_j(X_i)\)</span> e <span class="math inline">\(\hat{r}_{-i}\)</span> o estimador calculado
+sem a <span class="math inline">\(i\)</span>-ésima observação.</p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Obtenha <span class="math inline">\(\mathbf{L}_{ii}\)</span> e mostre que
+<span class="math inline">\(0 &lt; \mathbf{L}_{ii} \leq 1\)</span>. Em que situação vale
+<span class="math inline">\(\mathbf{L}_{ii} = 1\)</span>?</p></li>
+<li><p>Supondo <span class="math inline">\(\mathbf{L}_{ii} &lt; 1\)</span>, mostre que</p>
+<p><span class="math display">\[Y_i - \hat{r}_{-i}(X_i)
+  = \frac{Y_i - \hat{r}_n(X_i)}{1 - \mathbf{L}_{ii}}.\]</span></p></li>
+<li><p>Conclua que o critério de validação cruzada
+<span class="math inline">\(\text{CV} = n^{-1}\sum_{i=1}^{n}(Y_i - \hat{r}_{-i}(X_i))^2\)</span> pode
+ser calculado com um único ajuste e comente a vantagem
+computacional.</p></li>
+<li><p>Considere agora o estimador de <span class="math inline">\(k\)</span> vizinhos mais próximos, com
+<span class="math inline">\(k \geq 2\)</span> e <span class="math inline">\(X_1, \ldots, X_n\)</span> distintos. Mostre que
+<span class="math inline">\(\mathbf{L}_{ii} = k^{-1}\)</span> e que <span class="math inline">\(\text{tr}(\mathbf{L}) = n/k\)</span>.
+Mostre que a identidade de (b) não vale neste caso e identifique
+qual critério a fórmula de (c) calcularia.</p></li>
+</ol>
+</div>

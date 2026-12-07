@@ -1,0 +1,212 @@
+---
+title: "Aula 14: Risco do estimador de projeção"
+linkTitle: "Aula 14: Risco da projeção"
+author: "Rafael B. Stern"
+highlight: true
+date: ""
+output: html_document
+type: book
+weight: 140
+bibliography: refs.bib
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE,
+                      message = FALSE,
+                      warning = FALSE,
+                      fig.align = "center",
+                      fig.width = 6,
+                      fig.height = 4)
+```
+
+<!--
+Itens iniciados por "--" indicam o que falta desenvolver.
+
+Convenções das Aulas 1 a 13:
+- Ambientes em negrito: **Definição**, **Suposição** (A1), (A2), ...,
+  **Exemplo n**, **Lema n**, **Teorema n**, **Corolário n**,
+  **Observação**.
+- Provas iniciadas por *Prova* e encerradas por $\blacksquare$.
+- Numeração contínua ao longo do arquivo, reiniciando a cada aula.
+- Notação usada mais de uma vez ganha **Definição** própria e anterior
+  ao primeiro uso, não é introduzida dentro do enunciado de um lema.
+- Equações com mais de uma linha em \begin{align*}, com um único & por
+  linha, antes do relacional.
+- Cadeias de desigualdades desenvolvidas do lado esquerdo do enunciado
+  até o lado direito, com as justificativas de cada passo logo abaixo.
+- Estimadores sem a i-ésima observação indicados por -i, e não por (i).
+- Termos técnicos em inglês quando consagrados (kernel, linear smoother).
+- Referências pelo refs.bib, citadas como @Autor2000.
+-->
+
+**Data**: 01/10/2026.
+
+**Leitura**: @Tsybakov2009, Seção 1.7.
+
+Ao longo desta aula valem a Suposição (A1) e as definições da Aula 13:
+$\{\varphi_j\}_{j \geq 1}$ é uma base ortonormal de $L^2[0,1]$,
+$\theta_j = \langle r, \varphi_j\rangle$,
+$\hat{\theta}_j = n^{-1}\sum_{i=1}^{n}Y_i\varphi_j(X_i)$ e
+$\hat{r}_N = \sum_{j=1}^{N}\hat{\theta}_j\varphi_j$.
+
+# Risco do estimador de projeção
+
+**Definição** (MISE).
+O risco quadrático integrado do estimador de projeção com $N$ termos é
+
+$$\text{MISE}(N)
+  = \mathbb{E}\left[\int_0^1 \left(\hat{r}_N(x) - r(x)\right)^2 dx\right]
+  = \mathbb{E}\left[\left\|\hat{r}_N - r\right\|^2\right].$$
+
+**Observação**. Este é o mesmo risco da Aula 8, ali escrito em função da
+banda $h$ e para a estimação de densidade. Ele difere do MSE pontual dos
+Teoremas 1 das Aulas 7 e 10.
+
+**Lema 1** (MISE do estimador de projeção).
+Sob (A1), para todo $N \in \mathbb{N}$,
+
+$$\text{MISE}(N) = \sum_{j=1}^{N}\mathbb{V}\left[\hat{\theta}_j\right]
+  + \sum_{j > N}\theta_j^2.$$
+
+*Prova*. Como
+$\hat{r}_N - r
+= \sum_{j \leq N}\left(\hat{\theta}_j - \theta_j\right)\varphi_j
+- \sum_{j > N}\theta_j\varphi_j$,
+a identidade de Parseval fornece
+
+$$\left\|\hat{r}_N - r\right\|^2
+  = \sum_{j \leq N}\left(\hat{\theta}_j - \theta_j\right)^2
+  + \sum_{j > N}\theta_j^2.$$
+
+Tomando esperanças e usando que $\hat{\theta}_j$ é não-viesado, pelo
+Lema 1 da Aula 13, obtém-se o enunciado. $\blacksquare$
+
+**Observação** (O compromisso). Com a base uniformemente limitada, o
+Lema 1 desta aula e o Lema 1 da Aula 13 fornecem
+
+$$\text{MISE}(N) \leq \frac{CN}{n} + \sum_{j > N}\theta_j^2.$$
+
+O primeiro termo cresce com $N$ e o segundo decresce, exatamente como o
+viés e a variância em função de $h$ no Teorema 1 da Aula 7. Assim, $N$ é
+o parâmetro de suavização, e a taxa obtida depende da velocidade com que
+$\theta_j \to 0$, isto é, da suavidade de $r$ (Exercício 1 da Aula 13 e Exercício 1 desta
+aula).
+
+**Suposição** (A2) (Coeficientes somáveis).
+$\sum_{j \geq 1}|\theta_j| < \infty$.
+
+**Teorema 1** (Consistência do estimador de projeção).
+Sob (A1) e (A2), com base uniformemente limitada, se $N_n \to \infty$ e
+$N_n n^{-1} \to 0$, então $\text{MISE}(N_n) \to 0$.
+
+*Prova*. Pela Observação anterior,
+
+\begin{align*}
+ \text{MISE}(N_n)
+ &\leq \frac{CN_n}{n} + \sum_{j > N_n}\theta_j^2 \\
+ &\leq \frac{CN_n}{n}
+    + \left(\sum_{j > N_n}|\theta_j|\right)^2 \\
+ &\to 0.
+\end{align*}
+
+A segunda desigualdade decorre de $\sum_{j > N}\theta_j^2
+\leq \left(\sum_{j > N}|\theta_j|\right)^2$. No limite, a primeira
+parcela se anula pela escolha de $N_n$, e a segunda porque, por (A2), é o
+quadrado da cauda de uma série convergente. $\blacksquare$
+
+**Observação** (O que (A2) dá e o que não dá). A Suposição (A2) é fraca:
+ela não impõe nenhuma taxa de decaimento aos coeficientes, apenas que a
+série seja absolutamente convergente, e já garante consistência para
+qualquer escolha de $N_n$ entre $1$ e $n$, desde que $N_n \to \infty$
+lentamente. Com base uniformemente limitada, (A2) também implica que a
+série de $r$ converge uniformemente, de modo que $r$ é contínua. O que
+(A2) não fornece é uma taxa: para obtê-la, é preciso quantificar o
+decaimento de $|\theta_j|$, como no Exercício 1 da Aula 13.
+
+# Escolha do número de termos
+
+**Definição** (Elipsoide de Sobolev).
+Sejam $\beta > 0$ e $L > 0$. O elipsoide de Sobolev é
+
+$$\Theta(\beta, L)
+  = \left\{\theta : \sum_{j \geq 1}j^{2\beta}\theta_j^2 \leq L^2\right\},$$
+
+e a classe de funções correspondente é
+$\left\{\sum_{j \geq 1}\theta_j\varphi_j : \theta \in \Theta(\beta, L)\right\}$.
+
+**Observação**. A restrição é imposta diretamente sobre os coeficientes,
+sem mencionar derivadas. O nome se justifica porque, na base
+trigonométrica do Exemplo 2 da Aula 13 e para $\beta$ inteiro,
+diferenciar a série termo a termo fornece
+$\int_0^1 \left(r^{(\beta)}(x)\right)^2dx
+= \sum_{j \geq 1}(\pi j)^{2\beta}\theta_j^2$, de modo que $\Theta(\beta,L)$
+é a bola de Sobolev usual, a menos de constante. Quanto maior $\beta$,
+mais rápido os coeficientes decaem.
+
+**Teorema 2** (Taxa de convergência na classe de Sobolev).
+Sob (A1), com base uniformemente limitada, existem constantes $C$ e $C'$,
+que dependem apenas de $\sigma^2$, $L_\varphi$ e $L$, tais que, para todo
+$N \in \mathbb{N}$,
+
+$$\sup_{\theta \in \Theta(\beta,L)}\text{MISE}(N)
+  \leq \frac{CN}{n} + \frac{L^2}{N^{2\beta}}.$$
+
+Em particular, tomando $N = \left\lceil n^{1/(2\beta+1)}\right\rceil$,
+
+$$\sup_{\theta \in \Theta(\beta,L)}\text{MISE}(N)
+  \leq C'n^{-\frac{2\beta}{2\beta+1}}.$$
+
+*Prova*. Como $j^{2\beta} \geq 1$ para todo $j \geq 1$, vale
+$\|r\|^2 = \sum_j \theta_j^2 \leq L^2$ em toda a classe, de modo que a
+constante $C$ da Observação sobre o compromisso pode ser tomada igual a
+$\sigma^2 + L_\varphi^2L^2$, uniformemente em $\theta$. Para a cauda,
+como $j^{-2\beta} \leq N^{-2\beta}$ quando $j > N$,
+
+\begin{align*}
+ \sum_{j > N}\theta_j^2
+ &= \sum_{j > N}j^{-2\beta}\,j^{2\beta}\theta_j^2 \\
+ &\leq N^{-2\beta}\sum_{j > N}j^{2\beta}\theta_j^2 \\
+ &\leq \frac{L^2}{N^{2\beta}},
+\end{align*}
+
+o que, com a Observação sobre o compromisso, prova a primeira cota. Para
+a segunda, com $N = \lceil n^{1/(2\beta+1)}\rceil$, valem
+$N \geq n^{1/(2\beta+1)}$ e $N \leq 2n^{1/(2\beta+1)}$, de modo que
+
+$$\frac{CN}{n} + \frac{L^2}{N^{2\beta}}
+  \leq 2Cn^{\frac{1}{2\beta+1} - 1} + L^2n^{-\frac{2\beta}{2\beta+1}}
+  = \left(2C + L^2\right)n^{-\frac{2\beta}{2\beta+1}}. \qquad \blacksquare$$
+
+**Observação** (O estimador não depende de $\beta$). No KDE, explorar
+suavidade maior exige trocar o kernel por um de ordem mais alta
+(Lema 4 da Aula 7). Aqui, $\beta$ entra apenas na escolha de $N$: o
+mesmo estimador atinge a taxa em toda a família de classes.
+
+**Observação** (Otimalidade). A taxa $n^{-2\beta/(2\beta+1)}$ é a taxa
+minimax nesta classe, como será visto no bloco de cotas inferiores, e o
+Teorema de Pinsker refina o resultado até a constante exata, justamente
+para o elipsoide desta seção.
+
+**Observação** (Escolha de $N$ a partir dos dados). O Teorema 2 exige
+$\beta$ conhecido. Como $\hat{r}_N$ é um linear smoother com
+$\text{tr}(\mathbf{L}) \approx N$ (Exercício 3 da Aula 13), o $C_p$ de
+Mallows do Teorema 3 da Aula 10 fornece um critério para escolher $N$ a
+partir dos dados, assim como a validação cruzada da Aula 8 escolhe $h$.
+
+# Exercícios
+
+## Exercício 1 (O elipsoide de Sobolev em um exemplo)
+
+(a) Mostre que $\theta \in \Theta(\beta, L)$ implica $\|r\| \leq L$,
+    isto é, que a classe é limitada em $L^2[0,1]$.
+
+(b) Para $r(x) = x$ e a base de cossenos, use os coeficientes do
+    Exercício 1 da Aula 13 para determinar os valores de $\beta$ para os
+    quais existe $L$ com $\theta \in \Theta(\beta, L)$.
+
+(c) Compare a taxa que o Teorema 2 fornece, para os valores de $\beta$
+    obtidos em (b), com a taxa do Exercício 1(c) da Aula 13.
+
+--
+
+# Referências

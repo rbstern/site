@@ -1,0 +1,89 @@
+---
+title-meta: "MAE5919 - Prova 2"
+output: pdf_document
+fontsize: 11pt
+geometry: margin=2cm
+papersize: a4
+lang: pt-BR
+header-includes:
+  - \usepackage{titlesec}
+  - \titlespacing*{\section}{0pt}{1.2ex}{0.6ex}
+knit: (function(input, ...) rmarkdown::render(input, output_file = "prova_2.pdf", envir = globalenv()))
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE,
+                      message = FALSE,
+                      warning = FALSE,
+                      fig.align = "center",
+                      fig.width = 6,
+                      fig.height = 4)
+```
+
+```{=latex}
+\begin{center}
+{\Large\bfseries MAE5919 - Prova 2}
+\end{center}
+```
+
+# Instruções
+
+- Indique claramente a sua linha de raciocínio. Uma resposta final correta sem a respectiva justificativa terá nota nula.
+
+# Questão 1 (8 pontos)
+
+Sejam $\Theta = [1,2]$ e, para cada $\theta \in \Theta$, $P_\theta$ a
+distribuição de uma amostra $X_1, \ldots, X_n$ i.i.d. $U(0,\theta)$.
+Considere o risco minimax
+
+$$R_n = \inf_{\hat{\theta}}\ \sup_{\theta \in \Theta}\
+  \mathbb{E}_\theta\left[(\hat{\theta} - \theta)^2\right].$$
+
+Sejam $\theta_0 = 1$,
+$\theta_1 = 1 + \delta$, com $\delta \in (0,1]$, e $P_0 = P_{\theta_0}$,
+$P_1 = P_{\theta_1}$.
+
+(a) Mostre que $\text{TV}(P_0, P_1) = 1 - (1+\delta)^{-n}$.
+
+(b) Tomando $\delta = c/n$, com $c \in (0, n]$, use o método de Le Cam
+para mostrar que $R_n = \Omega(n^{-2})$.
+
+(c) Mostre que $\hat{\theta}_n = \frac{n+1}{n}X_{(n)}$ satisfaz
+$\sup_{\theta \in \Theta}\mathbb{E}_\theta[(\hat{\theta}_n - \theta)^2]
+= O(n^{-2})$. Conclua que $R_n = O(n^{-2})$ e, portanto, que a ordem
+obtida no item (b) é exata.
+
+(d) Era possível aplicar o método de Le Cam utilizando a desigualdade
+de Pinsker ao invés do cálculo de $\text{TV}(P_0, P_1)$ diretamente?
+
+# Questão 2 (2 pontos)
+
+Identifique dois ou três conceitos estudados neste curso que serão
+relevantes para a sua pesquisa e explique como eles se relacionam com
+ela. Caso ainda não tenha um projeto de pesquisa definido, considere uma
+área de aplicação de seu interesse.
+
+# Questão 3 (recuperação da Prova 1)
+
+Sejam $X_i = i/n$ e $Y_i = r(X_i) + \varepsilon_i$, para
+$i = 1, \ldots, n$, em que $\varepsilon_1, \ldots, \varepsilon_n$ são
+independentes, com $\mathbb{E}[\varepsilon_i] = 0$ e
+$\mathbb{V}[\varepsilon_i] = \sigma^2$, e suponha que
+$|r(y) - r(z)| \leq L|y - z|$ para todos $y, z \in [0,1]$. Para
+$x \in [0,1]$ e $k \in \{1, \ldots, n\}$, seja $N_k(x)$ o conjunto dos
+índices dos $k$ pontos $X_i$ mais próximos de $x$, com empates
+desfeitos pelo menor índice, e seja
+
+$$\hat{r}_k(x) = \frac{1}{k}\sum_{i \in N_k(x)}Y_i.$$
+
+(a) Mostre que $|\mathbb{E}[\hat{r}_k(x)] - r(x)| \leq Lk/n$.
+
+(b) Mostre que $\mathbb{V}[\hat{r}_k(x)] = \sigma^2/k$.
+
+(c) Utilizando os itens (a) e (b), obtenha a ordem em $n$ do número de
+vizinhos $k$ que minimiza o limitante superior para
+$\text{MSE}(\hat{r}_k(x))$ e a taxa correspondente.
+
+(d) Refaça os itens (a), (b) e (c) supondo agora que
+$X_1, \ldots, X_n$ são i.i.d. $U(0,1)$ e independentes de
+$\varepsilon_1, \ldots, \varepsilon_n$.

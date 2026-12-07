@@ -1,0 +1,178 @@
+---
+title: "Aula 14: Risco do estimador de projeção"
+linkTitle: "Aula 14: Risco da projeção"
+author: "Rafael B. Stern"
+highlight: true
+date: ""
+output: html_document
+type: book
+weight: 140
+bibliography: refs.bib
+---
+
+
+
+<!--
+Itens iniciados por "--" indicam o que falta desenvolver.
+
+Convenções das Aulas 1 a 13:
+- Ambientes em negrito: **Definição**, **Suposição** (A1), (A2), ...,
+  **Exemplo n**, **Lema n**, **Teorema n**, **Corolário n**,
+  **Observação**.
+- Provas iniciadas por *Prova* e encerradas por $\blacksquare$.
+- Numeração contínua ao longo do arquivo, reiniciando a cada aula.
+- Notação usada mais de uma vez ganha **Definição** própria e anterior
+  ao primeiro uso, não é introduzida dentro do enunciado de um lema.
+- Equações com mais de uma linha em \begin{align*}, com um único & por
+  linha, antes do relacional.
+- Cadeias de desigualdades desenvolvidas do lado esquerdo do enunciado
+  até o lado direito, com as justificativas de cada passo logo abaixo.
+- Estimadores sem a i-ésima observação indicados por -i, e não por (i).
+- Termos técnicos em inglês quando consagrados (kernel, linear smoother).
+- Referências pelo refs.bib, citadas como @Autor2000.
+-->
+<p><strong>Data</strong>: 01/10/2026.</p>
+<p><strong>Leitura</strong>: <span class="citation">Tsybakov (<a href="#ref-Tsybakov2009">2009</a>)</span>, Seção 1.7.</p>
+<p>Ao longo desta aula valem a Suposição (A1) e as definições da Aula 13:
+<span class="math inline">\(\{\varphi_j\}_{j \geq 1}\)</span> é uma base ortonormal de <span class="math inline">\(L^2[0,1]\)</span>,
+<span class="math inline">\(\theta_j = \langle r, \varphi_j\rangle\)</span>,
+<span class="math inline">\(\hat{\theta}_j = n^{-1}\sum_{i=1}^{n}Y_i\varphi_j(X_i)\)</span> e
+<span class="math inline">\(\hat{r}_N = \sum_{j=1}^{N}\hat{\theta}_j\varphi_j\)</span>.</p>
+<div id="risco-do-estimador-de-projeção" class="section level1">
+<h1>Risco do estimador de projeção</h1>
+<p><strong>Definição</strong> (MISE).
+O risco quadrático integrado do estimador de projeção com <span class="math inline">\(N\)</span> termos é</p>
+<p><span class="math display">\[\text{MISE}(N)
+  = \mathbb{E}\left[\int_0^1 \left(\hat{r}_N(x) - r(x)\right)^2 dx\right]
+  = \mathbb{E}\left[\left\|\hat{r}_N - r\right\|^2\right].\]</span></p>
+<p><strong>Observação</strong>. Este é o mesmo risco da Aula 8, ali escrito em função da
+banda <span class="math inline">\(h\)</span> e para a estimação de densidade. Ele difere do MSE pontual dos
+Teoremas 1 das Aulas 7 e 10.</p>
+<p><strong>Lema 1</strong> (MISE do estimador de projeção).
+Sob (A1), para todo <span class="math inline">\(N \in \mathbb{N}\)</span>,</p>
+<p><span class="math display">\[\text{MISE}(N) = \sum_{j=1}^{N}\mathbb{V}\left[\hat{\theta}_j\right]
+  + \sum_{j &gt; N}\theta_j^2.\]</span></p>
+<p><em>Prova</em>. Como
+<span class="math inline">\(\hat{r}_N - r
+= \sum_{j \leq N}\left(\hat{\theta}_j - \theta_j\right)\varphi_j
+- \sum_{j &gt; N}\theta_j\varphi_j\)</span>,
+a identidade de Parseval fornece</p>
+<p><span class="math display">\[\left\|\hat{r}_N - r\right\|^2
+  = \sum_{j \leq N}\left(\hat{\theta}_j - \theta_j\right)^2
+  + \sum_{j &gt; N}\theta_j^2.\]</span></p>
+<p>Tomando esperanças e usando que <span class="math inline">\(\hat{\theta}_j\)</span> é não-viesado, pelo
+Lema 1 da Aula 13, obtém-se o enunciado. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Observação</strong> (O compromisso). Com a base uniformemente limitada, o
+Lema 1 desta aula e o Lema 1 da Aula 13 fornecem</p>
+<p><span class="math display">\[\text{MISE}(N) \leq \frac{CN}{n} + \sum_{j &gt; N}\theta_j^2.\]</span></p>
+<p>O primeiro termo cresce com <span class="math inline">\(N\)</span> e o segundo decresce, exatamente como o
+viés e a variância em função de <span class="math inline">\(h\)</span> no Teorema 1 da Aula 7. Assim, <span class="math inline">\(N\)</span> é
+o parâmetro de suavização, e a taxa obtida depende da velocidade com que
+<span class="math inline">\(\theta_j \to 0\)</span>, isto é, da suavidade de <span class="math inline">\(r\)</span> (Exercício 1 da Aula 13 e Exercício 1 desta
+aula).</p>
+<p><strong>Suposição</strong> (A2) (Coeficientes somáveis).
+<span class="math inline">\(\sum_{j \geq 1}|\theta_j| &lt; \infty\)</span>.</p>
+<p><strong>Teorema 1</strong> (Consistência do estimador de projeção).
+Sob (A1) e (A2), com base uniformemente limitada, se <span class="math inline">\(N_n \to \infty\)</span> e
+<span class="math inline">\(N_n n^{-1} \to 0\)</span>, então <span class="math inline">\(\text{MISE}(N_n) \to 0\)</span>.</p>
+<p><em>Prova</em>. Pela Observação anterior,</p>
+<p><span class="math display">\[\begin{align*}
+\text{MISE}(N_n)
+&amp;\leq \frac{CN_n}{n} + \sum_{j &gt; N_n}\theta_j^2 \\
+&amp;\leq \frac{CN_n}{n}
+    + \left(\sum_{j &gt; N_n}|\theta_j|\right)^2 \\
+&amp;\to 0.
+\end{align*}\]</span></p>
+<p>A segunda desigualdade decorre de <span class="math inline">\(\sum_{j &gt; N}\theta_j^2
+\leq \left(\sum_{j &gt; N}|\theta_j|\right)^2\)</span>. No limite, a primeira
+parcela se anula pela escolha de <span class="math inline">\(N_n\)</span>, e a segunda porque, por (A2), é o
+quadrado da cauda de uma série convergente. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Observação</strong> (O que (A2) dá e o que não dá). A Suposição (A2) é fraca:
+ela não impõe nenhuma taxa de decaimento aos coeficientes, apenas que a
+série seja absolutamente convergente, e já garante consistência para
+qualquer escolha de <span class="math inline">\(N_n\)</span> entre <span class="math inline">\(1\)</span> e <span class="math inline">\(n\)</span>, desde que <span class="math inline">\(N_n \to \infty\)</span>
+lentamente. Com base uniformemente limitada, (A2) também implica que a
+série de <span class="math inline">\(r\)</span> converge uniformemente, de modo que <span class="math inline">\(r\)</span> é contínua. O que
+(A2) não fornece é uma taxa: para obtê-la, é preciso quantificar o
+decaimento de <span class="math inline">\(|\theta_j|\)</span>, como no Exercício 1 da Aula 13.</p>
+</div>
+<div id="escolha-do-número-de-termos" class="section level1">
+<h1>Escolha do número de termos</h1>
+<p><strong>Definição</strong> (Elipsoide de Sobolev).
+Sejam <span class="math inline">\(\beta &gt; 0\)</span> e <span class="math inline">\(L &gt; 0\)</span>. O elipsoide de Sobolev é</p>
+<p><span class="math display">\[\Theta(\beta, L)
+  = \left\{\theta : \sum_{j \geq 1}j^{2\beta}\theta_j^2 \leq L^2\right\},\]</span></p>
+<p>e a classe de funções correspondente é
+<span class="math inline">\(\left\{\sum_{j \geq 1}\theta_j\varphi_j : \theta \in \Theta(\beta, L)\right\}\)</span>.</p>
+<p><strong>Observação</strong>. A restrição é imposta diretamente sobre os coeficientes,
+sem mencionar derivadas. O nome se justifica porque, na base
+trigonométrica do Exemplo 2 da Aula 13 e para <span class="math inline">\(\beta\)</span> inteiro,
+diferenciar a série termo a termo fornece
+<span class="math inline">\(\int_0^1 \left(r^{(\beta)}(x)\right)^2dx
+= \sum_{j \geq 1}(\pi j)^{2\beta}\theta_j^2\)</span>, de modo que <span class="math inline">\(\Theta(\beta,L)\)</span>
+é a bola de Sobolev usual, a menos de constante. Quanto maior <span class="math inline">\(\beta\)</span>,
+mais rápido os coeficientes decaem.</p>
+<p><strong>Teorema 2</strong> (Taxa de convergência na classe de Sobolev).
+Sob (A1), com base uniformemente limitada, existem constantes <span class="math inline">\(C\)</span> e <span class="math inline">\(C&#39;\)</span>,
+que dependem apenas de <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(L_\varphi\)</span> e <span class="math inline">\(L\)</span>, tais que, para todo
+<span class="math inline">\(N \in \mathbb{N}\)</span>,</p>
+<p><span class="math display">\[\sup_{\theta \in \Theta(\beta,L)}\text{MISE}(N)
+  \leq \frac{CN}{n} + \frac{L^2}{N^{2\beta}}.\]</span></p>
+<p>Em particular, tomando <span class="math inline">\(N = \left\lceil n^{1/(2\beta+1)}\right\rceil\)</span>,</p>
+<p><span class="math display">\[\sup_{\theta \in \Theta(\beta,L)}\text{MISE}(N)
+  \leq C&#39;n^{-\frac{2\beta}{2\beta+1}}.\]</span></p>
+<p><em>Prova</em>. Como <span class="math inline">\(j^{2\beta} \geq 1\)</span> para todo <span class="math inline">\(j \geq 1\)</span>, vale
+<span class="math inline">\(\|r\|^2 = \sum_j \theta_j^2 \leq L^2\)</span> em toda a classe, de modo que a
+constante <span class="math inline">\(C\)</span> da Observação sobre o compromisso pode ser tomada igual a
+<span class="math inline">\(\sigma^2 + L_\varphi^2L^2\)</span>, uniformemente em <span class="math inline">\(\theta\)</span>. Para a cauda,
+como <span class="math inline">\(j^{-2\beta} \leq N^{-2\beta}\)</span> quando <span class="math inline">\(j &gt; N\)</span>,</p>
+<p><span class="math display">\[\begin{align*}
+\sum_{j &gt; N}\theta_j^2
+&amp;= \sum_{j &gt; N}j^{-2\beta}\,j^{2\beta}\theta_j^2 \\
+&amp;\leq N^{-2\beta}\sum_{j &gt; N}j^{2\beta}\theta_j^2 \\
+&amp;\leq \frac{L^2}{N^{2\beta}},
+\end{align*}\]</span></p>
+<p>o que, com a Observação sobre o compromisso, prova a primeira cota. Para
+a segunda, com <span class="math inline">\(N = \lceil n^{1/(2\beta+1)}\rceil\)</span>, valem
+<span class="math inline">\(N \geq n^{1/(2\beta+1)}\)</span> e <span class="math inline">\(N \leq 2n^{1/(2\beta+1)}\)</span>, de modo que</p>
+<p><span class="math display">\[\frac{CN}{n} + \frac{L^2}{N^{2\beta}}
+  \leq 2Cn^{\frac{1}{2\beta+1} - 1} + L^2n^{-\frac{2\beta}{2\beta+1}}
+  = \left(2C + L^2\right)n^{-\frac{2\beta}{2\beta+1}}. \qquad \blacksquare\]</span></p>
+<p><strong>Observação</strong> (O estimador não depende de <span class="math inline">\(\beta\)</span>). No KDE, explorar
+suavidade maior exige trocar o kernel por um de ordem mais alta
+(Lema 4 da Aula 7). Aqui, <span class="math inline">\(\beta\)</span> entra apenas na escolha de <span class="math inline">\(N\)</span>: o
+mesmo estimador atinge a taxa em toda a família de classes.</p>
+<p><strong>Observação</strong> (Otimalidade). A taxa <span class="math inline">\(n^{-2\beta/(2\beta+1)}\)</span> é a taxa
+minimax nesta classe, como será visto no bloco de cotas inferiores, e o
+Teorema de Pinsker refina o resultado até a constante exata, justamente
+para o elipsoide desta seção.</p>
+<p><strong>Observação</strong> (Escolha de <span class="math inline">\(N\)</span> a partir dos dados). O Teorema 2 exige
+<span class="math inline">\(\beta\)</span> conhecido. Como <span class="math inline">\(\hat{r}_N\)</span> é um linear smoother com
+<span class="math inline">\(\text{tr}(\mathbf{L}) \approx N\)</span> (Exercício 3 da Aula 13), o <span class="math inline">\(C_p\)</span> de
+Mallows do Teorema 3 da Aula 10 fornece um critério para escolher <span class="math inline">\(N\)</span> a
+partir dos dados, assim como a validação cruzada da Aula 8 escolhe <span class="math inline">\(h\)</span>.</p>
+</div>
+<div id="exercícios" class="section level1">
+<h1>Exercícios</h1>
+<div id="exercício-1-o-elipsoide-de-sobolev-em-um-exemplo" class="section level2">
+<h2>Exercício 1 (O elipsoide de Sobolev em um exemplo)</h2>
+<ol style="list-style-type: lower-alpha">
+<li><p>Mostre que <span class="math inline">\(\theta \in \Theta(\beta, L)\)</span> implica <span class="math inline">\(\|r\| \leq L\)</span>,
+isto é, que a classe é limitada em <span class="math inline">\(L^2[0,1]\)</span>.</p></li>
+<li><p>Para <span class="math inline">\(r(x) = x\)</span> e a base de cossenos, use os coeficientes do
+Exercício 1 da Aula 13 para determinar os valores de <span class="math inline">\(\beta\)</span> para os
+quais existe <span class="math inline">\(L\)</span> com <span class="math inline">\(\theta \in \Theta(\beta, L)\)</span>.</p></li>
+<li><p>Compare a taxa que o Teorema 2 fornece, para os valores de <span class="math inline">\(\beta\)</span>
+obtidos em (b), com a taxa do Exercício 1(c) da Aula 13.</p></li>
+</ol>
+<p>–</p>
+</div>
+</div>
+<div id="referências" class="section level1 unnumbered">
+<h1>Referências</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Tsybakov2009" class="csl-entry">
+Tsybakov, Alexandre B. 2009. <em>Introduction to Nonparametric Estimation</em>. Springer.
+</div>
+</div>
+</div>

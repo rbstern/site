@@ -1,0 +1,289 @@
+---
+title: "Aula 13: Estimadores de projeção"
+linkTitle: "Aula 13: Projeção"
+author: "Rafael B. Stern"
+highlight: true
+date: ""
+output: html_document
+type: book
+weight: 130
+bibliography: refs.bib
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE,
+                      message = FALSE,
+                      warning = FALSE,
+                      fig.align = "center",
+                      fig.width = 6,
+                      fig.height = 4)
+```
+
+<!--
+Itens iniciados por "--" indicam o que falta desenvolver.
+
+Convenções das Aulas 1 a 12:
+- Ambientes em negrito: **Definição**, **Suposição** (A1), (A2), ...,
+  **Exemplo n**, **Lema n**, **Teorema n**, **Corolário n**,
+  **Observação**.
+- Provas iniciadas por *Prova* e encerradas por $\blacksquare$.
+- Numeração contínua ao longo do arquivo, reiniciando a cada aula.
+- Notação usada mais de uma vez ganha **Definição** própria e anterior
+  ao primeiro uso, não é introduzida dentro do enunciado de um lema.
+- Equações com mais de uma linha em \begin{align*}, com um único & por
+  linha, antes do relacional.
+- Cadeias de desigualdades desenvolvidas do lado esquerdo do enunciado
+  até o lado direito, com as justificativas de cada passo logo abaixo.
+- Estimadores sem a i-ésima observação indicados por -i, e não por (i).
+- Termos técnicos em inglês quando consagrados (kernel, linear smoother).
+- Referências pelo refs.bib, citadas como @Autor2000.
+-->
+
+**Data**: 29/09/2026.
+
+**Leitura**: @Tsybakov2009, Seção 1.7.
+
+# Modelo de regressão
+
+Como na Aula 9, $(X_1, Y_1), \ldots, (X_n, Y_n)$ são i.i.d.,
+$r(x) = \mathbb{E}[Y_1 \mid X_1 = x]$ é a função de regressão e
+$\varepsilon_i = Y_i - r(X_i)$, de modo que
+
+$$Y_i = r(X_i) + \varepsilon_i,
+  \qquad
+  \mathbb{E}\left[\varepsilon_i \mid X_i\right] = 0
+  \qquad \text{e} \qquad
+  \mathbb{V}\left[\varepsilon_i \mid X_i\right] = \sigma^2.$$
+
+Os estimadores das Aulas 9 e 10 são locais: $\hat{r}_n(x)$ usa
+sobretudo as observações com $X_i$ próximo de $x$. Esta aula segue o
+caminho oposto: escrever $r$ em uma base de funções e estimar seus
+coeficientes, cada um deles usando a amostra inteira.
+
+**Suposição** (A1) (Desenho uniforme).
+$X_1, \ldots, X_n$ são i.i.d. $U(0,1)$, $\sigma^2 < \infty$ e
+$r \in L^2[0,1]$.
+
+# Estimador de projeção
+
+**Definição** (Base ortonormal).
+Em $L^2[0,1]$, sejam
+$\langle g, h\rangle = \int_0^1 g(x)h(x)\,dx$ e
+$\|g\|^2 = \langle g, g \rangle$. Uma sequência
+$\{\varphi_j\}_{j \geq 1} \subset L^2[0,1]$ é uma base ortonormal se
+$\langle \varphi_i, \varphi_j \rangle = \mathbb{I}(i = j)$ e, para toda
+$g \in L^2[0,1]$,
+
+$$g = \sum_{j \geq 1}\langle g, \varphi_j\rangle\varphi_j,$$
+
+com convergência em $L^2[0,1]$. Nesse caso vale a identidade de
+Parseval, $\|g\|^2 = \sum_{j \geq 1}\langle g, \varphi_j\rangle^2$.
+
+**Exemplo 1** (Base de cossenos).
+$\varphi_1(x) = 1$ e
+$\varphi_j(x) = \sqrt{2}\cos\left((j-1)\pi x\right)$, para $j \geq 2$.
+
+**Exemplo 2** (Base trigonométrica).
+$\varphi_1(x) = 1$, $\varphi_{2k}(x) = \sqrt{2}\cos(2\pi kx)$ e
+$\varphi_{2k+1}(x) = \sqrt{2}\operatorname{sen}(2\pi kx)$, para
+$k \geq 1$.
+
+**Observação**. A base do Exemplo 2 é a série de Fourier das funções de
+período $1$, de modo que ela trata $r$ como periódica: se
+$r(0) \neq r(1)$, os coeficientes decaem lentamente e o estimador
+oscila perto das extremidades. A base do Exemplo 1 não exige
+periodicidade, e por isso é a escolha usual em $[0,1]$.
+
+**Exemplo 3** (Base de wavelets de Haar).
+Sejam $\phi(x) = \mathbb{I}(0 \leq x < 1)$,
+
+$$\psi(x) = \mathbb{I}\left(0 \leq x < 2^{-1}\right)
+  - \mathbb{I}\left(2^{-1} \leq x < 1\right)
+  \qquad \text{e} \qquad
+  \psi_{jk}(x) = 2^{j/2}\psi\left(2^jx - k\right),$$
+
+para $j \geq 0$ e $0 \leq k < 2^j$. A família
+$\{\phi\} \cup \{\psi_{jk}\}$ é uma base ortonormal de $L^2[0,1]$.
+
+**Observação**. As funções dos Exemplos 1 e 2 são uniformemente
+limitadas por $\sqrt{2}$ e oscilam em todo o intervalo; já $\psi_{jk}$ é
+nula fora de um intervalo de comprimento $2^{-j}$, mas tem supremo
+$2^{j/2}$.
+
+**Definição** (Coeficiente e seu estimador).
+Para $j \geq 1$, o $j$-ésimo coeficiente de $r$ e seu estimador são
+
+$$\theta_j = \langle r, \varphi_j \rangle
+  \qquad \text{e} \qquad
+  \hat{\theta}_j = \frac{1}{n}\sum_{i=1}^{n}Y_i\varphi_j(X_i).$$
+
+**Lema 1** (Viés e variância de $\hat{\theta}_j$).
+Sob (A1), para todo $j \geq 1$,
+
+$$\mathbb{E}\left[\hat{\theta}_j\right] = \theta_j
+  \qquad \text{e} \qquad
+  \mathbb{V}\left[\hat{\theta}_j\right]
+  = \frac{1}{n}\left(\sigma^2 + \int_0^1 r(x)^2\varphi_j(x)^2\,dx
+  - \theta_j^2\right)
+  = \frac{1}{n}\left(\sigma^2
+  + \mathbb{V}\left[r(X_1)\varphi_j(X_1)\right]\right).$$
+
+Em particular, $\mathbb{V}[\hat{\theta}_j] \geq \sigma^2n^{-1}$, para
+todo $j$.
+
+*Prova*. Como $\mathbb{E}[\varepsilon_1 \mid X_1] = 0$ e
+$X_1 \sim U(0,1)$,
+
+\begin{align*}
+ \mathbb{E}\left[Y_1\varphi_j(X_1)\right]
+ &= \mathbb{E}\left[r(X_1)\varphi_j(X_1)\right] \\
+ &= \int_0^1 r(x)\varphi_j(x)\,dx = \theta_j,
+\end{align*}
+
+o que prova a primeira afirmação. Para a segunda, as observações são
+i.i.d., de modo que
+$\mathbb{V}[\hat{\theta}_j]
+= n^{-1}\left(\mathbb{E}[Y_1^2\varphi_j(X_1)^2] - \theta_j^2\right)$.
+Como $\mathbb{E}[Y_1^2 \mid X_1] = r(X_1)^2 + \sigma^2$ e
+$\int_0^1 \varphi_j^2 = 1$,
+
+$$\mathbb{E}\left[Y_1^2\varphi_j(X_1)^2\right]
+  = \int_0^1 \left(r(x)^2 + \sigma^2\right)\varphi_j(x)^2\,dx
+  = \int_0^1 r(x)^2\varphi_j(x)^2\,dx + \sigma^2.$$
+
+A segunda igualdade do enunciado decorre de
+$\mathbb{E}[r(X_1)\varphi_j(X_1)] = \theta_j$, e a desigualdade, de que
+uma variância é não-negativa. $\blacksquare$
+
+**Observação**. Se a base é uniformemente limitada, isto é, se
+$|\varphi_j| \leq L_\varphi$ para todo $j$, como nos Exemplos 1 e 2 com
+$L_\varphi = \sqrt{2}$, então o Lema 1 fornece
+
+$$\mathbb{V}\left[\hat{\theta}_j\right]
+  \leq \frac{\sigma^2 + L_\varphi^2\|r\|^2}{n} = \frac{C}{n},$$
+
+para todo $j$. Cada coeficiente é estimado à taxa paramétrica $n^{-1}$;
+a dificuldade do problema não está em estimar um coeficiente, mas em
+haver infinitos deles.
+
+**Lema 2** (A base completa não fornece um estimador).
+Sob (A1), com $\sigma^2 > 0$, seja
+$\tilde{r} = \sum_{j \geq 1}\hat{\theta}_j\varphi_j$. Então cada
+coeficiente de $\tilde{r}$ é não-viesado, mas
+
+$$\mathbb{E}\left[\left\|\tilde{r} - r\right\|^2\right]
+  = \sum_{j \geq 1}\mathbb{V}\left[\hat{\theta}_j\right] = \infty.$$
+
+*Prova*. Pela identidade de Parseval aplicada a $\tilde{r} - r$,
+
+\begin{align*}
+ \mathbb{E}\left[\left\|\tilde{r} - r\right\|^2\right]
+ &= \mathbb{E}\left[\sum_{j \geq 1}
+    \left(\hat{\theta}_j - \theta_j\right)^2\right] \\
+ &= \sum_{j \geq 1}\mathbb{E}\left[
+    \left(\hat{\theta}_j - \theta_j\right)^2\right] \\
+ &= \sum_{j \geq 1}\mathbb{V}\left[\hat{\theta}_j\right] \\
+ &\geq \sum_{j \geq 1}\frac{\sigma^2}{n} = \infty.
+\end{align*}
+
+A troca da esperança com a soma é válida porque os termos são
+não-negativos. A terceira igualdade e a desigualdade decorrem do Lema 1.
+$\blacksquare$
+
+**Observação**. O Lema 2 é o análogo, para séries, do que ocorre no KDE
+quando $h \to 0$: o estimador fica sem viés e com variância explosiva.
+Lá o remédio é não tomar $h$ pequeno demais; aqui, é truncar a série.
+
+**Definição** (Estimador de projeção para regressão).
+Para $N \in \mathbb{N}$, o estimador de projeção de $r$ com $N$ termos é
+
+$$\hat{r}_N(x) = \sum_{j=1}^{N}\hat{\theta}_j\varphi_j(x).$$
+
+**Observação** (Projeção é um linear smoother). Pela definição de
+$\hat{\theta}_j$,
+
+$$\hat{r}_N(x) = \sum_{i=1}^{n}\ell_i(x)Y_i,
+  \qquad \text{com} \qquad
+  \ell_i(x) = \frac{1}{n}\sum_{j=1}^{N}\varphi_j(X_i)\varphi_j(x),$$
+
+de modo que $\hat{r}_N$ é um linear smoother, no sentido da Aula 9. Os
+pesos, no entanto, não são locais: $\ell_i(x)$ não se anula quando $X_i$
+está longe de $x$. Em particular, a condição (P2) da Suposição (A2) da
+Aula 10 falha, e o Teorema 1 daquela aula não se aplica; o risco é
+obtido diretamente pelo Lema 1 da Aula 14.
+
+**Definição** (Estimador de projeção para densidade).
+Sejam $X_1, \ldots, X_n$ i.i.d. com densidade $f \in L^2[0,1]$,
+$\theta_j = \langle f, \varphi_j\rangle$ e
+$\hat{\theta}_j = n^{-1}\sum_{i=1}^{n}\varphi_j(X_i)$. O estimador de
+projeção de $f$ com $N$ termos é
+$\hat{f}_N = \sum_{j=1}^{N}\hat{\theta}_j\varphi_j$.
+
+**Observação**. Aqui
+$\theta_j = \int_0^1 f\varphi_j = \mathbb{E}[\varphi_j(X_1)]$, de modo
+que $\hat{\theta}_j$ é uma média amostral e, portanto, não-viesado, sem
+que seja preciso supor desenho uniforme: o papel de (A1) era garantir
+$\mathbb{E}[Y_1\varphi_j(X_1)] = \theta_j$, e aqui não há $Y$. Além
+disso,
+$\mathbb{V}[\hat{\theta}_j] = n^{-1}(\int_0^1 f\varphi_j^2 - \theta_j^2)$,
+e o Lema 1 da Aula 14 vale com a mesma prova.
+
+# Exercícios
+
+## Exercício 1 (A base de cossenos)
+
+(a) Verifique que a base do Exemplo 1 é ortonormal em $L^2[0,1]$.
+
+(b) Seja $r(x) = x$. Mostre que $\theta_1 = 2^{-1}$ e que, para
+    $k \geq 1$,
+
+    $$\theta_{k+1} = \frac{\sqrt{2}\left((-1)^k - 1\right)}{k^2\pi^2},$$
+
+    de modo que $\theta_j = 0$ para $j \geq 3$ ímpar e
+    $|\theta_j| \asymp j^{-2}$ para $j$ par.
+
+(c) Conclua que $\sum_{j > N}\theta_j^2 \asymp N^{-3}$ e, usando a
+    Observação sobre o compromisso da Aula 14, obtenha a ordem de $N$ que minimiza a cota
+    do risco e a taxa resultante.
+
+## Exercício 2 (O estimador de densidade por projeção)
+
+(a) Verifique as duas afirmações da Observação que encerra a seção, isto
+    é, o viés e a variância de $\hat{\theta}_j$ no caso da densidade.
+
+(b) Mostre que, na base do Exemplo 1, $\int_0^1 \hat{f}_N(x)\,dx = 1$
+    para todo $N$, mas que $\hat{f}_N$ pode assumir valores negativos.
+    Compare com o Exercício 1 da Aula 7.
+
+(c) Enuncie e demonstre o análogo do Lema 2 para a densidade. Note que
+    não há $\sigma^2$ neste caso. Sugestão: na base do Exemplo 1,
+    $\varphi_j(x)^2 = 1 + \cos\left(2(j-1)\pi x\right)$ e, pelo lema de
+    Riemann-Lebesgue, $\int_0^1 f\varphi_j^2 \to 1$.
+
+## Exercício 3 (Os pesos da projeção)
+
+(a) Verifique a fórmula de $\ell_i(x)$ da Observação sobre linear
+    smoothers.
+
+(b) Mostre que
+    $\mathbb{E}\left[\sum_{i=1}^{n}\ell_i(x)\right] = 1$, mas que
+    $\sum_{i=1}^{n}\ell_i(x) \neq 1$ em geral. Qual condição da
+    Suposição (A2) da Aula 10 isto viola?
+
+(c) Calcule $\text{tr}(\mathbf{L})$, com a matriz de suavização da
+    Aula 10, e interprete o resultado em termos de $N$.
+
+## Exercício 4 (Haar e o histograma)
+
+(a) Mostre que $\{\phi\} \cup \{\psi_{jk} : 0 \leq j < J,\,
+    0 \leq k < 2^j\}$ gera o mesmo subespaço que as indicadoras dos
+    $2^J$ intervalos diádicos de comprimento $2^{-J}$.
+
+(b) Conclua que o estimador de projeção de $f$ nesse subespaço é o
+    histograma da Aula 1 com $m = 2^J$ intervalos.
+
+(c) Explique por que a Observação sobre a variância após o Lema 1 não se
+    aplica à base de Haar, e qual termo do Lema 1 da Aula 14 é
+    afetado.
+
+# Referências

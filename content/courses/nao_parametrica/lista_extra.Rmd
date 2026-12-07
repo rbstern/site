@@ -1,0 +1,125 @@
+---
+title: "Lista de nota extra"
+linkTitle: "Lista extra"
+author: "Rafael B. Stern"
+highlight: true
+date: ""
+output: html_document
+type: book
+weight: 30
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE,
+                      message = FALSE,
+                      warning = FALSE,
+                      fig.align = "center",
+                      fig.width = 6,
+                      fig.height = 4)
+```
+
+<!--
+Itens iniciados por "--" indicam o que falta desenvolver.
+
+As três questões seguem a estrutura da Prova 1: funcional estatístico e
+função de influência, estimador de densidade por kernel, e regressão com
+desenho fixo.
+-->
+
+**Regras**: --
+
+## Questão 1 (Função de influência)
+
+Sejam $X_1, \ldots, X_n$ i.i.d. com distribuição $F$ simétrica em torno
+de $\theta$, com densidade $f$ contínua e $f(\theta) > 0$. Considere os
+funcionais $\mu(F) = \int x\,dF(x)$ e $\xi(F) = F^{-1}(1/2)$, que
+coincidem em $\theta$.
+
+(a) Obtenha as funções de influência de $\mu$ e de $\xi$ em $F$ e as
+    variâncias assintóticas dos respectivos estimadores plug-in.
+
+(b) Calcule as duas variâncias assintóticas quando $F$ é a
+    Uniforme$(\theta - 1, \theta + 1)$ e quando $F$ é a Laplace com
+    densidade $(2b)^{-1}e^{-|x-\theta|/b}$. Em cada caso, qual dos dois
+    estimadores é preferível?
+
+(c) Para $\varepsilon \in (0,1)$ e $y \in \mathbb{R}$, seja
+    $F_\varepsilon = (1-\varepsilon)F + \varepsilon\delta_y$. Mostre que
+    $\mu(F_\varepsilon) \to \infty$ quando $y \to \infty$, enquanto
+    $\xi(F_\varepsilon)$ permanece limitada, desde que
+    $\varepsilon < 1/2$.
+
+(d) Relacione o resultado de (c) com as funções de influência obtidas em
+    (a). Qual propriedade da função de influência distingue os dois
+    funcionais?
+
+## Questão 2 (Estimação de densidade)
+
+Sejam $X_1, \ldots, X_n$ i.i.d. com densidade $f$ limitada em
+$\mathbb{R}$, $K$ um kernel limitado, $h > 0$ e
+
+$$\hat{f}_h(x) = \frac{1}{nh}\sum_{i=1}^{n}K\left(\frac{X_i - x}{h}\right),
+  \qquad
+  \hat{f}_{h,-i}(x) = \frac{1}{(n-1)h}
+  \sum_{j \neq i}K\left(\frac{X_j - x}{h}\right).$$
+
+Sejam ainda
+$\text{MISE}(h) = \mathbb{E}\left[\int (\hat{f}_h(x) - f(x))^2dx\right]$,
+$A(h) = \mathbb{E}\left[\int \hat{f}_h(x)^2dx\right]$,
+$B(h) = h^{-1}\mathbb{E}\left[K\left((X_2 - X_1)h^{-1}\right)\right]$ e
+
+$$\text{CV}(h) = \int \hat{f}_h(x)^2dx
+  - \frac{2}{n}\sum_{i=1}^{n}\hat{f}_{h,-i}(X_i).$$
+
+(a) Mostre que, para toda função $g$ limitada e não aleatória,
+    $\mathbb{E}[n^{-1}\sum_{i=1}^{n}g(X_i)] = \int g(x)f(x)\,dx$.
+
+(b) Mostre que
+
+    $$\mathbb{E}\left[\frac{1}{n}\sum_{i=1}^{n}\hat{f}_h(X_i)\right]
+      = \frac{K(0)}{nh} + \frac{n-1}{n}B(h),$$
+
+    de modo que esta média é um estimador viesado de $B(h)$.
+
+(c) Mostre que
+    $\mathbb{E}[n^{-1}\sum_{i=1}^{n}\hat{f}_{h,-i}(X_i)] = B(h)$.
+
+(d) Sabendo que $\text{MISE}(h) = A(h) - 2B(h) + \int f(x)^2dx$,
+    conclua que
+    $\mathbb{E}[\text{CV}(h)] = \text{MISE}(h) - \int f(x)^2dx$.
+    Explique por que isto justifica escolher $h$ minimizando
+    $\text{CV}(h)$, embora $\text{CV}(h)$ não estime o $\text{MISE}$.
+
+## Questão 3 (Regressão não-paramétrica)
+
+Sejam $(X_1, Y_1), \ldots, (X_n, Y_n)$ i.i.d., $K \geq 0$ um kernel com
+$K(0) > 0$, $h > 0$ e
+
+$$\hat{r}_n(x) = \sum_{i=1}^{n}\ell_i(x)Y_i,
+  \qquad
+  \ell_i(x) = \frac{K\left((X_i - x)h^{-1}\right)}
+  {\sum_{s=1}^{n}K\left((X_s - x)h^{-1}\right)},$$
+
+o estimador de Nadaraya-Watson. Sejam $\mathbf{L}$ a matriz com
+$\mathbf{L}_{ij} = \ell_j(X_i)$ e $\hat{r}_{-i}$ o estimador calculado
+sem a $i$-ésima observação.
+
+(a) Obtenha $\mathbf{L}_{ii}$ e mostre que
+    $0 < \mathbf{L}_{ii} \leq 1$. Em que situação vale
+    $\mathbf{L}_{ii} = 1$?
+
+(b) Supondo $\mathbf{L}_{ii} < 1$, mostre que
+
+    $$Y_i - \hat{r}_{-i}(X_i)
+      = \frac{Y_i - \hat{r}_n(X_i)}{1 - \mathbf{L}_{ii}}.$$
+
+(c) Conclua que o critério de validação cruzada
+    $\text{CV} = n^{-1}\sum_{i=1}^{n}(Y_i - \hat{r}_{-i}(X_i))^2$ pode
+    ser calculado com um único ajuste e comente a vantagem
+    computacional.
+
+(d) Considere agora o estimador de $k$ vizinhos mais próximos, com
+    $k \geq 2$ e $X_1, \ldots, X_n$ distintos. Mostre que
+    $\mathbf{L}_{ii} = k^{-1}$ e que $\text{tr}(\mathbf{L}) = n/k$.
+    Mostre que a identidade de (b) não vale neste caso e identifique
+    qual critério a fórmula de (c) calcularia.
